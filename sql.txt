@@ -1,0 +1,98 @@
+-- Drop child tables first (tables that have foreign keys)
+DROP TABLE IF EXISTS cart;
+DROP TABLE IF EXISTS purchase_log;
+DROP TABLE IF EXISTS owned_game;
+DROP TABLE IF EXISTS game;
+
+-- Now drop parent tables (tables being referenced)
+DROP TABLE IF EXISTS platform;
+DROP TABLE IF EXISTS developer;
+DROP TABLE IF EXISTS category;
+DROP TABLE IF EXISTS users;
+
+create table if not exists users (
+    id_user int auto_increment primary key,
+    name varchar(255),
+    country varchar(255),
+    age int,
+    password varchar(255),
+    profile_pict longblob
+);
+
+create table if not exists platform (
+    id_platform int auto_increment primary key,
+    name_platform varchar(255)
+);
+
+create table if not exists developer (
+    id_developer int auto_increment primary key,
+    name_developer varchar(255)
+);
+
+create table if not exists category (
+    id_category int auto_increment primary key,
+    name_category varchar(255)
+);
+
+create table if not exists game (
+    id_game int auto_increment primary key,
+    name_game varchar(255),
+    price INT,
+    id_platform INT,
+    id_developer INT,
+    id_category INT,
+    image longblob,
+
+    foreign key (id_platform) references platform(id_platform),
+    foreign key (id_developer) references developer(id_developer),
+    foreign key (id_category) references category(id_category)
+);
+
+create table if not exists owned_game (
+    id_owned int auto_increment primary key,
+    id_user int,
+    id_game int,
+
+    foreign key (id_user) references users(id_user),
+    foreign key (id_game) references game(id_game)
+);
+
+create table if not exists purchase_log (
+    id_purchase int auto_increment primary key,
+    id_user int,
+    id_game int,
+    purchase_date datetime default current_timestamp,
+
+    foreign key (id_user) references users(id_user),
+    foreign key (id_game) references game(id_game)
+);
+
+create table if not exists cart (
+    id_cart int auto_increment primary key,
+    id_user int,
+    id_game int,
+    quantity int default 1,
+
+    foreign key (id_user) references users(id_user),
+    foreign key (id_game) references game(id_game)
+);
+
+-- PLATFORM
+INSERT INTO platform (name_platform) VALUES 
+('PC'), 
+('PlayStation'),
+('Xbox');
+
+-- DEVELOPER
+INSERT INTO developer (name_developer) VALUES 
+('Ubisoft'),
+('EA'),
+('Nintendo');
+
+-- CATEGORY
+INSERT INTO category (name_category) VALUES 
+('Action'),
+('Adventure'),
+('RPG'),
+('FPS');
+
