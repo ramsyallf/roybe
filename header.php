@@ -38,7 +38,7 @@ if (isset($_SESSION['user'])) {
 
 <body>
     <header>
-        <a href="#" class="logo">ROYBE</a>
+        <a href="index.php" class="logo">ROYBE</a>
         <nav class="navbar">
             <a href="index.php">Home</a>
             <a href="product.php">Product</a>
